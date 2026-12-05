@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kb-design-productize",
+    "title": "把一次设计拆成可重复售卖的产品",
+    "source": "副业案例库 · 设计",
+    "source_url": "",
+    "tags": ["设计", "产品化", "模板", "数字产品"],
+    "direction_ids": ["digital-product", "design-service"],
+    "summary": "先不要做一整套模板。选一个被问过 3 次以上的具体需求，做成 9.9 元的小样，验证是否有人愿意为省时间付费。",
+    "actions": [
+      "写下过去 3 个月被问过 3 次以上的需求",
+      "只做 5 页，不追求完整",
+      "先卖给 10 个熟人，收反馈再迭代"
+    ],
+    "income_range": "¥500–8,000 / 月",
+    "effort": "中",
+    "risk": "容易做成完整课程再上架，验证太慢",
+    "updated_at": "2026-11-22"
+  },
+  {
+    "id": "kb-first-client",
+    "title": "第一单从哪里来：先列 30 个熟人名单",
+    "source": "副业案例库 · 获客",
+    "source_url": "",
+    "tags": ["接单", "获客", "信任", "服务"],
+    "direction_ids": ["design-service", "ops-service", "ai-service", "connector"],
+    "summary": "第一单通常来自弱关系，不是陌生人。把微信里可能认识目标客户的人列 30 个，发一条具体的“我能帮你做 X”，不要群发广告。",
+    "actions": [
+      "列 30 个可能认识客户的人",
+      "写一句具体的帮助，不发“在吗”",
+      "前 3 个可以低价，但要求真实反馈"
+    ],
+    "income_range": "首单 ¥300–3,000",
+    "effort": "低",
+    "risk": "向熟人开口有心理成本；先从“帮个小忙”开始",
+    "updated_at": "2026-11-22"
+  },
+  {
+    "id": "kb-ai-leverage",
+    "title": "用 AI 把交付时间砍半，但别把判断外包",
+    "source": "副业案例库 · AI 提效",
+    "source_url": "",
+    "tags": ["AI", "提效", "服务"],
+    "direction_ids": ["ai-service", "content-compound", "info-product"],
+    "summary": "AI 适合做初稿、整理、改写；判断、取舍和最终交付仍然要你来。卖结果，不要卖工具。",
+    "actions": [
+      "选一个重复步骤让 AI 做初稿",
+      "保留人工检查环节",
+      "把省下的时间用来接更多单或休息"
+    ],
+    "income_range": "¥1,000–8,000 / 月",
+    "effort": "中",
+    "risk": "不要承诺全自动；交付前必须人工检查",
+    "updated_at": "2026-11-22"
+  }
+]

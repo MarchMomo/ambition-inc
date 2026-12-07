@@ -4,6 +4,16 @@
 
 **要维护一个照片库，但第一版不需要很大。**
 
+## 当前主原型已接入
+
+- MacBook Pro 14（Unsplash 示意图）
+- 小米 SU7（Wikimedia Commons，CC0）
+- Leica Q3（Wikimedia Commons，CC BY-SA 4.0）
+
+文件在 `assets/products/`，字段是 `photo` / `photoFocus` / `photoCredit`。没有照片的目标继续用矢量插画。
+
+来源、许可和署名见 [`assets/products/README.md`](assets/products/README.md) 与 [`assets/products/products.json`](assets/products/products.json)。
+
 - 先做 **10–20 个种子商品**，覆盖用户最常写的目标：MacBook、iPhone、相机、车、耳机、旅行。
 - 每个商品 **1–2 张图** 就够。
 - 用户自定义的目标：**上传照片**，或者回退到现在的矢量插画。
@@ -98,13 +108,13 @@
 
 ## 接入主原型的三种工程方式
 
-### 1. 单文件 HTML（适合现在发测试）
+### 1. 单文件 HTML（已验证效果，不适合多图）
 
 - 把 1–3 张图压到 50–80KB，转 base64 嵌入
 - 优点：还是一个文件，微信/电脑都能直接打开
 - 缺点：商品多了文件会很大；不适合长期
 
-### 2. `assets/` 文件夹 + manifest（推荐原型下一版）
+### 2. `assets/` 文件夹 + manifest（当前主原型采用）
 
 ```text
 ambition-inc/
@@ -161,12 +171,14 @@ ambition-inc/
 - 商品名、型号、主色
 - 你希望产品在画面中的位置（居中/偏右/偏下）
 
-我收到后会把主原型的 `artBlock` 扩展成：
+主原型现在已经支持：
 
 - `photo` 优先
 - 没有照片回退到矢量
 - 分享卡 canvas 同步使用照片
 - 保留现在的 42% 显形逻辑
+
+下一步是替换/扩充照片：你可以继续发新图，我按同一套 `photo` / `photoFocus` / `photoCredit` 字段接入。
 
 ---
 

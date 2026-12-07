@@ -1,0 +1,35 @@
+[
+  {
+    "id": "macbook-pro-14",
+    "title": "MacBook Pro 14",
+    "image": "macbook-pro-14.jpg",
+    "focal": "50% 46%",
+    "credit": "Photo: Unsplash",
+    "source": "https://unsplash.com/photos/1517336714731-489689fd1ca8",
+    "license": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "note": "演示用示意图，不保证为 M4 Pro 14 的官方产品图。"
+  },
+  {
+    "id": "xiaomi-su7",
+    "title": "小米 SU7",
+    "image": "xiaomi-su7.jpg",
+    "focal": "55% 58%",
+    "credit": "Photo: Poprace / Wikimedia Commons (CC0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_MY2026_IMG01.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "note": "小米 SU7 实拍，CC0。"
+  },
+  {
+    "id": "leica-q3",
+    "title": "Leica Q3",
+    "image": "leica-q3.jpg",
+    "focal": "64% 50%",
+    "credit": "Photo: Peachyeung316 / Wikimedia Commons (CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Leica_Q3.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Leica Q3 实拍，需保留署名与相同方式共享。"
+  }
+]

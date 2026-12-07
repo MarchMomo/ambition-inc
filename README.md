@@ -6,7 +6,9 @@
 
 一个移动优先的 H5 产品原型：把攒钱目标变成一家由你经营的“公司”，用 AI CFO 计划、物品逐渐显形、横财/退展账本、目标分享卡和 AI 搞钱方向测评，把“想要”推进到“得到”。
 
-- 桌面 Chrome / Safari 可直接打开 `index.html`；**iPhone 不要直接发本地 HTML**，Safari 通常打不开，请用 http(s) 链接或局域网服务器（见 `测试说明.md`）。
+- 在线版本：**https://marchmomo.github.io/ambition-inc/**
+- 本地预览请用 `start-local-server.command` 或任意静态服务器；现在 `index.html` 依赖 `assets/products/`，不要只发 HTML 文件。
+- iPhone 必须用 http(s) 链接，Safari 通常打不开本地 HTML。
 - 数据保存在浏览器 `localStorage`；侧边栏可重置。
 - 预览图：`preview-welcome.png`、`preview-desktop.png`、`preview-mobile.png`、`preview-money.png`、`preview-result.png`、`preview-share-card.png`、`preview-photo.png`。
 - 知识库样例：`knowledge-base.sample.json`。
@@ -239,7 +241,8 @@ LLM 生成结构化建议（方向 / 理由 / 第一步 / 风险）
 - 实物目标优先用真实照片；旅行、自由等抽象目标继续用插画
 - `photo-demo.html` 可以拖动 0–100%，看真实照片“灰度 → 彩色”的显形效果
 - `photo-library.md` 是接图清单：图片规格、manifest 字段、版权和工程接入方式
-- 主原型目前仍是矢量图；照片需要先选图、确认授权，再接入
+- 主原型已接入 MacBook / 小米 SU7 / Leica Q3 三张演示照片；没有照片的目标继续回退矢量插画
+- 照片放在 `assets/products/`，来源与许可见 `assets/products/README.md`
 
 ### 目标分享卡
 
@@ -410,9 +413,9 @@ LLM 生成结构化建议（方向 / 理由 / 第一步 / 风险）
 
 ## 10. 技术说明与限制
 
-- 单文件 `index.html`，无外部依赖、无构建步骤。
+- 静态站点：`index.html` + `assets/products/`，无构建步骤。
 - 数据保存在 `localStorage`，仅本地演示。
-- 所有插画为内联 SVG；所有图标统一使用 `viewBox="0 0 24 24"`，避免在窄屏/不同浏览器里被裁切。
+- 矢量插画为内联 SVG；商品照片在 `assets/products/`，无照片时回退矢量。所有图标统一使用 `viewBox="0 0 24 24"`。
 - 首页在 320 / 390 宽度下检查过：主目标的“存入一笔”在第一屏内。
 - “AI CFO”和“搞钱测评”都是规则测算，不是真实模型。
 - 知识库是 8 条本地演示数据，检索是标签匹配，不是向量检索。

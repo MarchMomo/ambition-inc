@@ -53,7 +53,8 @@
   }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh;position:relative;z-index:1}
-  .content{width:100%;max-width:1240px;margin:0 auto;padding:38px 42px 80px}
+  .main{min-width:0}
+  .content{width:100%;max-width:1240px;margin:0 auto;padding:38px 42px 80px;min-width:0}
   .boot-fallback{max-width:680px;padding:40px 0}
   .boot-fallback h1{font-family:var(--serif);font-size:46px;line-height:1.08;letter-spacing:-.04em;margin:14px 0 0}
   .boot-card{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--white)}
@@ -104,6 +105,17 @@
   .cfo-mini strong{display:block;font-size:11px}
   .cfo-mini span{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted);margin-top:3px}
   .live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 3px rgba(22,116,92,.12);flex:none}
+  .sidebar-mode{display:flex;flex-direction:column;gap:6px;padding-top:2px}
+  .sidebar-mode-label{font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--muted);padding:0 2px}
+  .mode-switch{display:flex;gap:3px;padding:3px;background:var(--paper-2);border-radius:9px}
+  .mode-btn{flex:1;border:0;background:transparent;border-radius:7px;padding:6px 7px;font-size:9px;color:var(--muted);text-align:center;transition:.16s}
+  .mode-btn.active{background:var(--ink);color:var(--paper)}
+  .mode-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--white);color:var(--ink-2);border-radius:999px;padding:4px 8px;font-size:8.5px;line-height:1;margin-left:7px;white-space:nowrap}
+  .mode-chip:hover{border-color:var(--ink)}
+  .about-mode{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:rgba(255,255,255,.55);margin-top:13px}
+  .about-mode strong{display:block;font-size:10.5px}
+  .about-mode span{display:block;font-size:9px;color:var(--muted);line-height:1.5;margin-top:3px}
+  .about-mode .mode-switch{width:130px;flex:none}
   .sidebar-foot{display:flex;flex-direction:column;gap:6px;font-size:10px;color:var(--muted)}
   .sidebar-foot button{text-align:left;background:none;border:0;padding:0;color:var(--muted);font-size:10px}
   .sidebar-foot button:hover{color:var(--ink);text-decoration:underline}
@@ -305,15 +317,16 @@
   .portfolio-total{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);font-size:9.5px;color:var(--muted)}
   .portfolio-total strong{color:var(--ink);font-family:var(--mono);font-size:10px}
   .goal-list{display:flex;flex-direction:column;gap:14px}
-  .goal-row{display:grid;grid-template-columns:280px minmax(0,1fr);overflow:hidden;transition:transform .22s,box-shadow .22s;cursor:pointer}
+  .goal-row{display:grid;grid-template-columns:280px minmax(0,1fr);overflow:hidden;transition:transform .22s,box-shadow .22s;cursor:pointer;min-width:0}
   .goal-row:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(23,21,18,.09)}
   .goal-row .art-wrap{padding:12px;border-right:1px solid var(--line);background:var(--goal-soft);min-height:210px}
   .goal-row .art{height:100%;min-height:186px;background:transparent}
   .goal-row-body{padding:21px 23px;display:flex;flex-direction:column;min-width:0}
+  .goal-row-body>*{min-width:0}
   .goal-row-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
   .goal-row h3{font-family:var(--serif);font-size:26px;line-height:1.1;margin-top:7px;letter-spacing:-.03em}
   .goal-row .quote{font-family:var(--serif);font-size:12px;line-height:1.65;color:var(--muted);margin-top:7px;max-width:620px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .goal-row-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:auto;padding-top:15px}
+  .goal-row-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:auto;padding-top:15px;min-width:0}
   .metric{min-width:0}
   .metric span{font-size:8.5px;color:var(--muted);white-space:nowrap}
   .metric strong{display:block;font-family:var(--serif);font-size:17px;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -646,6 +659,7 @@
   .preset strong{display:block;font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .preset span{display:block;font-size:8.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .preset b{display:block;font-family:var(--mono);font-size:9.5px;margin-top:6px}
+  .preset b small{font-family:var(--sans);font-size:7.5px;color:var(--muted);font-weight:400;margin-left:2px}
   .preset.custom{display:flex;align-items:center;gap:10px;padding:12px 13px}
   .preset.custom .custom-plus{width:30px;height:30px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;flex:none}
   .preset.custom strong{white-space:normal}
@@ -670,6 +684,21 @@
   .calc-preview{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper-2);border-radius:10px;padding:11px 13px;margin-top:14px}
   .calc-preview span{font-size:9.5px;color:var(--muted)}
   .calc-preview strong{font-family:var(--serif);font-size:21px;font-variant-numeric:tabular-nums}
+  .budget-card{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.55);padding:12px}
+  .budget-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .budget-head .kicker{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--muted)}
+  .budget-head strong{display:block;font-size:11px;margin-top:3px}
+  .budget-note{font-size:9px;line-height:1.7;color:var(--muted);margin-top:5px}
+  .budget-amount{margin-top:10px}
+  .budget-amount label{display:block;font-size:9px;color:var(--ink-2);margin-bottom:5px}
+  .budget-amount label small{font-weight:400;color:var(--muted);margin-left:4px}
+  .quick-budget{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .quick-budget button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:5px 8px;font-size:8px;color:var(--muted)}
+  .quick-budget button:hover{border-color:var(--ink);color:var(--ink)}
+  .budget-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:8.5px;color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  .budget-link .icon{width:10px;height:10px}
+  .budget-card .field{margin-top:10px;margin-bottom:0}
+  .config-note{font-size:8.5px;line-height:1.6;color:var(--muted);margin-top:4px}
   .plan-hero{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:17px;position:relative;overflow:hidden}
   .plan-hero .art{width:126px;flex:none;aspect-ratio:1.15;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
   .plan-hero-copy{min-width:0}
@@ -871,7 +900,7 @@
     .goal-card .art{aspect-ratio:16/8}
     .goal-row-body{padding:16px}
     .goal-row h3{font-size:23px}
-    .goal-row-progress{grid-template-columns:1fr 1fr;gap:9px}
+    .goal-row-progress{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
     .goal-row-head{flex-direction:column;gap:8px}
     .opps-grid{grid-template-columns:1fr}
     .portfolio-pressure strong{font-size:42px}
@@ -968,6 +997,8 @@
   @media (min-width:901px){.home-goal-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
   .home-goal-row{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--white);cursor:pointer;text-align:left;transition:transform .16s,border-color .16s;width:100%;box-shadow:0 1px 0 rgba(23,21,18,.03)}
   .home-goal-row:hover{border-color:var(--ink);transform:translateX(2px)}
+  .paused-row{opacity:.78}
+  .paused-row:hover{opacity:1}
   .home-goal-dot{width:9px;height:9px;border-radius:50%;background:var(--gc);flex:none}
   .home-goal-main{flex:1;min-width:0}
   .home-goal-main strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1032,6 +1063,16 @@
   .welcome-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:24px}
   .welcome-card h2{font-family:var(--serif);font-size:clamp(34px,4vw,48px);line-height:1.06;letter-spacing:-.04em;margin-top:9px;max-width:520px}
   .welcome-sub{font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:9px;max-width:560px}
+  .welcome-mode{margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:11px;background:rgba(255,255,255,.5)}
+  .welcome-mode-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:9px;color:var(--muted)}
+  .welcome-mode-head strong{font-size:9.5px;color:var(--ink)}
+  .welcome-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .welcome-mode-option{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--white);text-align:left;transition:.16s}
+  .welcome-mode-option.selected{border-color:var(--ink);background:var(--lime)}
+  .welcome-mode-option .mode-letter{width:22px;height:22px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-family:var(--mono);font-size:9px;flex:none}
+  .welcome-mode-option.selected .mode-letter{background:var(--ink);color:var(--paper)}
+  .welcome-mode-option strong{display:block;font-size:9.5px;line-height:1.3}
+  .welcome-mode-option span{display:block;font-size:8px;line-height:1.4;color:var(--muted);margin-top:1px}
   .welcome-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}
   .welcome-step{border:1px solid var(--line);border-radius:12px;padding:13px;background:rgba(255,255,255,.55);min-width:0}
   .welcome-step .num{font-family:var(--mono);font-size:8px;color:var(--muted)}
@@ -1052,7 +1093,11 @@
     .welcome-brand strong{font-size:16px}
     .welcome-card h2{font-size:36px;margin-top:8px}
     .welcome-sub{font-size:11px}
-    .welcome-steps{grid-template-columns:1fr;gap:7px;margin-top:15px}
+    .welcome-mode{margin-top:12px;padding:9px}
+    .welcome-mode-head span{display:none}
+    .welcome-mode-options{gap:6px}
+    .welcome-mode-option{padding:7px}
+    .welcome-steps{grid-template-columns:1fr;gap:7px;margin-top:12px}
     .welcome-step{display:flex;gap:10px;align-items:flex-start;padding:11px 12px}
     .welcome-step .num{width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:8px;flex:none;margin-top:0}
     .welcome-step strong{margin-top:0;font-size:11px}
@@ -1088,6 +1133,13 @@
     <div class="cfo-mini">
       <div class="cfo-orb">AI</div>
       <div><strong>AI CFO</strong><span id="cfo-status"><i class="live-dot"></i> 在线 · 已读 3 个目标</span></div>
+    </div>
+    <div class="sidebar-mode">
+      <div class="sidebar-mode-label">MODE</div>
+      <div class="mode-switch">
+        <button class="mode-btn" data-action="set-mode" data-mode="j">教练</button>
+        <button class="mode-btn" data-action="set-mode" data-mode="p">随心</button>
+      </div>
     </div>
     <div class="sidebar-foot">
       <button data-action="show-welcome">新手引导</button>
@@ -1260,11 +1312,11 @@
   };
 
   const PRESETS = [
-    { title: 'MacBook Pro 14"', subtitle: 'M4 Pro · 24GB / 1TB', amount: 15999, art: 'mac', color: '#2846FF', category: '生产力', photo: 'assets/products/macbook-pro-14.jpg', photoFocus: '50% 46%', photoCredit: 'Photo: Unsplash' },
-    { title: '小米 SU7', subtitle: '标准版 · 海湾蓝', amount: 215900, art: 'car', color: '#FF5A36', category: '出行', photo: 'assets/products/xiaomi-su7.jpg', photoFocus: '55% 58%', photoCredit: 'Photo: Poprace / Wikimedia Commons (CC0)' },
-    { title: '北海道看雪', subtitle: '札幌 · 小樽 · 7 天', amount: 12000, art: 'snow', color: '#16745C', category: '体验' },
-    { title: '一台 Leica 相机', subtitle: 'Q3 · 28mm', amount: 45000, art: 'camera', color: '#8A5CF6', category: '创作', photo: 'assets/products/leica-q3.jpg', photoFocus: '64% 50%', photoCredit: 'Photo: Peachyeung316 / Wikimedia Commons (CC BY-SA 4.0)' },
-    { title: '6 个月应急金', subtitle: '我的安全垫', amount: 36000, art: 'shield', color: '#B78628', category: '安全' }
+    { title: 'MacBook Pro 14"', subtitle: 'M4 Pro · 24GB / 1TB', amount: 15999, art: 'mac', color: '#2846FF', category: '生产力', photo: 'assets/products/macbook-pro-14.jpg', photoFocus: '50% 46%', photoCredit: 'Photo: Unsplash', priceKind: '起售价', priceNote: 'M4 Pro · 24GB / 1TB 的参考起售价。芯片、内存和硬盘不同，价格会差很多。', priceLink: 'https://www.apple.com.cn/shop/buy-mac/macbook-pro', configPlaceholder: '例如：M4 Pro / 48GB / 1TB' },
+    { title: '小米 SU7', subtitle: '标准版 · 海湾蓝', amount: 215900, art: 'car', color: '#FF5A36', category: '出行', photo: 'assets/products/xiaomi-su7.jpg', photoFocus: '55% 58%', photoCredit: 'Photo: Poprace / Wikimedia Commons (CC0)', priceKind: '裸车起售价', priceNote: '标准版裸车参考价。选装、保险、购置税和上牌会让落地价更高，建议按落地预算填。', priceLink: 'https://www.xiaomiev.com/', configPlaceholder: '例如：Pro 版 / 选装轮毂 / 含落地' },
+    { title: '北海道看雪', subtitle: '札幌 · 小樽 · 7 天', amount: 12000, art: 'snow', color: '#16745C', category: '体验', priceKind: '人均预算', priceNote: '7 天人均预算。机票和季节差价很大，按你能接受的上限填。', configPlaceholder: '例如：2 人 / 春节 / 含机票' },
+    { title: '一台 Leica 相机', subtitle: 'Q3 · 28mm', amount: 45000, art: 'camera', color: '#8A5CF6', category: '创作', photo: 'assets/products/leica-q3.jpg', photoFocus: '64% 50%', photoCredit: 'Photo: Peachyeung316 / Wikimedia Commons (CC BY-SA 4.0)', priceKind: '机身参考价', priceNote: 'Q3 机身参考价。Q3 43、套装、镜头和二手价格都不同。', priceLink: 'https://leica-camera.com/zh-CN/photography/cameras/q/q3', configPlaceholder: '例如：Q3 43 / 套装 / 二手' },
+    { title: '6 个月应急金', subtitle: '我的安全垫', amount: 36000, art: 'shield', color: '#B78628', category: '安全', priceKind: '6个月预算', priceNote: '按 6 个月必要支出估算。你可以按自己的月支出改。', configPlaceholder: '例如：房租+生活费 / 6个月' }
   ];
 
   const GIGS = [
@@ -1655,7 +1707,8 @@
         availability: '工作日 20:00–23:00 · 周末全天',
         hoursPerWeek: 12,
         privacy: false,
-        monthlyCapacity: 2600
+        monthlyCapacity: 2600,
+        mode: 'j'
       },
       goals: [
         {
@@ -1703,6 +1756,8 @@
       if (!raw) return buildSeed();
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.goals)) return buildSeed();
+      parsed.user = parsed.user || {};
+      parsed.user.mode = parsed.user.mode === 'p' ? 'p' : 'j';
       parsed.goals.forEach(goal => {
         const fallback = PHOTO_DEFAULTS[goal.id];
         if (!fallback) return;
@@ -1726,7 +1781,35 @@
   const totalSaved = () => state.goals.reduce((sum, g) => sum + g.saved, 0);
   const totalTarget = () => state.goals.reduce((sum, g) => sum + g.amount, 0);
   const overallPct = () => clamp((totalSaved() / Math.max(1, totalTarget())) * 100, 0, 100);
-  const activeGoals = () => state.goals.filter(g => g.saved < g.amount).slice().sort((a, b) => a.priority - b.priority || daysLeft(a.deadline) - daysLeft(b.deadline));
+  const isP = () => state.user.mode === 'p';
+  const activeGoals = () => state.goals.filter(g => g.saved < g.amount && !g.paused).slice().sort((a, b) => a.priority - b.priority || daysLeft(a.deadline) - daysLeft(b.deadline));
+  const pausedGoals = () => state.goals.filter(g => g.saved < g.amount && g.paused).slice().sort((a, b) => a.priority - b.priority);
+  const recentSavedFor = (goal) => {
+    const cutoff = dateFromNow(-30);
+    return state.transactions
+      .filter(t => t.goalId === goal.id && t.type !== 'setback' && t.date >= cutoff)
+      .reduce((sum, t) => sum + t.amount, 0);
+  };
+  const recentSavedTotal = () => activeGoals().reduce((sum, goal) => sum + recentSavedFor(goal), 0);
+  function paceFor(goal) {
+    const recent = recentSavedFor(goal);
+    if (recent > 0) return recent;
+    if (goal.saved <= 0) return 0;
+    const created = new Date(`${goal.createdAt || localISO()}T12:00:00`).getTime();
+    const months = Math.max(1, (Date.now() - created) / (30.44 * 86400000));
+    return goal.saved / months;
+  }
+  function etaLabel(goal, short = false) {
+    if (goal.saved >= goal.amount) return '已到手';
+    if (goal.paused) return '已暂停';
+    if (goal.saved <= 0) return short ? '还没开始' : '还没开始，想存的时候再存';
+    const pace = paceFor(goal);
+    if (!pace) return short ? '慢慢来' : '不着急，按自己的节奏';
+    const months = Math.ceil(remaining(goal) / pace);
+    if (months <= 1) return short ? '约 1 个月' : '按最近速度，下个月左右';
+    if (months >= 60) return short ? '慢慢来' : '按最近速度，慢慢来';
+    return short ? `约 ${months} 个月` : `按最近速度，大概 ${months} 个月`;
+  }
   const totalMonthly = () => activeGoals().reduce((sum, g) => sum + monthlyNeed(g), 0);
   const pressure = () => totalMonthly() / Math.max(1, state.user.monthlyCapacity);
   const monthStats = () => {
@@ -1892,7 +1975,7 @@
         <div class="photo-base"></div>
         <div class="photo-fill"></div>
         <div class="art-tide"></div>
-        <span class="art-pct">${Math.round(p)}% 显形</span>
+        ${options.hidePct ? '' : `<span class="art-pct">${Math.round(p)}% 显形</span>`}
       </div>`;
     }
     return `<div class="art${dark}" style="--goal-color:${goal.color};--goal-soft:${hexToRgba(goal.color, .075)};--p:${p}%">
@@ -1982,20 +2065,28 @@
      页面
      ============================================================ */
   function homeEmptyPage() {
-    const done = state.goals.length > 0;
+    const done = state.goals.length > 0 && state.goals.every(goal => goal.saved >= goal.amount);
+    const paused = pausedGoals();
+    const title = done ? '这一轮，<br>全部兑现了。' : paused.length ? '先放一放，<br>也没关系。' : '先立一个，<br>你真正想要的目标。';
+    const sub = done
+      ? '所有目标都完成了，去写下一个野心，或者先给自己发一笔分红。'
+      : paused.length
+        ? `你有 ${paused.length} 个愿望在休息。想继续的时候再回来，不用现在做决定。`
+        : '不要先记账，先写下一个具体的东西，和为什么是它。';
     return `<section class="page-enter home-page">
       <header class="page-head">
         <div class="page-head-main">
-          <div class="eyebrow"><i class="live-dot"></i> DASHBOARD · ${todayLabel()}</div>
-          <h1>${done ? '这一轮，<br>全部兑现了。' : '先立一个，<br>你真正想要的目标。'}</h1>
-          <p class="sub">${greeting()}，${esc(state.user.name)}。${done ? '所有目标都完成了，去写下一个野心，或者先给自己发一笔分红。' : '不要先记账，先写下一个具体的东西，和为什么是它。'}</p>
+          <div class="eyebrow"><i class="live-dot"></i> DASHBOARD · ${todayLabel()} <button class="mode-chip" data-action="toggle-mode">${isP() ? '随心模式' : '教练模式'}</button></div>
+          <h1>${title}</h1>
+          <p class="sub">${greeting()}，${esc(state.user.name)}。${sub}</p>
         </div>
       </header>
       <div class="home-empty panel">
         <div class="empty-mark">野</div>
-        <h2>${done ? '公司当前没有进行中的项目' : '还没有目标'}</h2>
-        <p>${done ? '你已经完成了一轮。下一轮，可以更大一点，也可以先休息。' : '一个具体的欲望，比一张空白的预算表更有用。'}</p>
+        <h2>${done ? '公司当前没有进行中的项目' : paused.length ? '愿望在休息' : '还没有目标'}</h2>
+        <p>${done ? '你已经完成了一轮。下一轮，可以更大一点，也可以先休息。' : paused.length ? '它们没有消失，只是先放一放。想捡起来时，点开目标就行。' : '一个具体的欲望，比一张空白的预算表更有用。'}</p>
         <button class="btn btn-primary" data-action="open-new-goal">${icon('plus')} ${done ? '新建下一个目标' : '新建第一个目标'}</button>
+        ${paused.length ? `<a class="btn btn-ghost" href="#goals" style="margin-left:8px">看看放下的愿望</a>` : ''}
       </div>
     </section>`;
   }
@@ -2003,19 +2094,21 @@
   function dashboardPage() {
     const goals = activeGoals();
     if (!goals.length) return homeEmptyPage();
+    const pMode = isP();
     const feature = goals[0];
     const otherGoals = goals.filter(goal => goal.id !== feature.id);
     const memo = cfoMemo();
     const m = monthStats();
     const pressureValue = pressure();
     const netSign = m.net >= 0 ? '+' : '−';
+    const recentTotal = recentSavedTotal();
     return `
     <section class="page-enter home-page">
       <header class="page-head">
         <div class="page-head-main">
-          <div class="eyebrow"><i class="live-dot"></i> DASHBOARD · ${todayLabel()}</div>
-          <h1>今天，为哪个目标<br class="mobile-only">存一点？</h1>
-          <p class="sub">不是记账本：把想要的东西，变成每月存多少、什么时候能买到。</p>
+          <div class="eyebrow"><i class="live-dot"></i> DASHBOARD · ${todayLabel()} <button class="mode-chip" data-action="toggle-mode">${pMode ? '随心模式' : '教练模式'}</button></div>
+          <h1>今天，${pMode ? '想为哪个愿望' : '为哪个目标'}<br class="mobile-only">存一点？</h1>
+          <p class="sub">${pMode ? '随心模式：不设截止，想存就存；不想按计划走，就先放一放。' : '不是记账本：把想要的东西，变成每月存多少、什么时候能买到。'}</p>
         </div>
         <div class="head-actions">
           <button class="btn" data-action="open-new-goal">${icon('plus')} 新建目标</button>
@@ -2025,14 +2118,14 @@
       <section class="home-focus">
         <article class="feature feature-home">
           <div class="feature-content">
-            <div class="feature-kicker"><span class="badge badge-lime">${PRIORITY[feature.priority].short} · 本月主线</span><span>${countdown(feature)}</span></div>
+            <div class="feature-kicker"><span class="badge badge-lime">${pMode ? '本月最想要' : `${PRIORITY[feature.priority].short} · 本月主线`}</span><span>${pMode ? `不设截止 · ${etaLabel(feature, true)}` : countdown(feature)}</span></div>
             <h2>${esc(feature.title)}</h2>
             <p class="quote">“${esc(feature.why)}”</p>
             <div class="feature-progress">
               <div class="feature-progress-top"><span>已显形 ${Math.round(pctOf(feature))}%</span><strong>${fmt(feature.saved)}<span style="font-size:11px;color:rgba(255,255,255,.4);font-family:var(--sans)"> / ${fmt(feature.amount)}</span></strong></div>
               <div class="bar"><span style="width:${pctOf(feature)}%"></span></div>
               <div class="feature-actions">
-                <button class="btn btn-lime" data-action="open-tx" data-goal="${feature.id}">${icon('plus')} 存入一笔</button>
+                <button class="btn btn-lime" data-action="open-tx" data-goal="${feature.id}">${icon('plus')} ${pMode ? '随手存一笔' : '存入一笔'}</button>
                 <button class="btn btn-sm btn-on-dark" data-action="open-goal" data-id="${feature.id}">查看计划 ${icon('arrowRight')}</button>
               </div>
             </div>
@@ -2041,7 +2134,18 @@
         </article>
 
         <aside class="home-side">
-          <article class="home-pulse panel">
+          ${pMode ? `<article class="home-pulse panel">
+            <div class="card-head"><h3>你的节奏</h3><a href="#ledger">账本 →</a></div>
+            <div class="pulse-row"><span>已锁定</span><strong>${fmt(totalSaved())}</strong></div>
+            <div class="pulse-row"><span>最近 30 天</span><strong class="plus">+${fmt(recentTotal)}</strong></div>
+            <div class="pulse-row"><span>正在养</span><strong>${goals.length} 个愿望</strong></div>
+            <div class="pulse-row"><span>截止日</span><strong style="color:var(--green)">不设</strong></div>
+          </article>
+          <article class="home-cfo">
+            <div class="cfo-top"><span>随心模式 / 不催你</span><span class="stamp">P</span></div>
+            <p>${recentTotal > 0 ? `最近 30 天存了 ${fmt(recentTotal)}。${etaLabel(feature)}。不想存的时候，就先看看。` : '最近没有存入也没关系。想存的时候，9.9 也算；不想存就先放一放。'}</p>
+            <button class="btn btn-sm btn-dark" data-action="open-plan">看看节奏 ${icon('arrowUpRight')}</button>
+          </article>` : `<article class="home-pulse panel">
             <div class="card-head"><h3>公司快照</h3><a href="#ledger">账本 →</a></div>
             <div class="pulse-row"><span>已锁定</span><strong>${fmt(totalSaved())}</strong></div>
             <div class="pulse-row"><span>本月净增</span><strong class="${m.net >= 0 ? 'plus' : 'minus'}">${netSign}${fmt(Math.abs(m.net))}</strong></div>
@@ -2052,18 +2156,18 @@
             <div class="cfo-top"><span>AI CFO / 一句话</span><span class="stamp">AI</span></div>
             <p>${esc(memo.body)}</p>
             <button class="btn btn-sm btn-dark" data-action="open-plan">${esc(memo.cta)} ${icon('arrowUpRight')}</button>
-          </article>
+          </article>`}
         </aside>
       </section>
 
       ${otherGoals.length ? `<section class="section home-other">
-        <div class="section-head"><h2>其他目标 <span class="count">${otherGoals.length}</span></h2><a href="#goals">全部目标 ${icon('arrowRight')}</a></div>
+        <div class="section-head"><h2>${pMode ? '其他愿望' : '其他目标'} <span class="count">${otherGoals.length}</span></h2><a href="#goals">${pMode ? '全部愿望' : '全部目标'} ${icon('arrowRight')}</a></div>
         <div class="home-goal-list">
           ${otherGoals.map(goal => `<button class="home-goal-row" data-action="open-goal" data-id="${goal.id}" style="--gc:${goal.color}">
             <span class="home-goal-dot"></span>
             <span class="home-goal-main"><strong>${esc(goal.title)}</strong><span>${Math.round(pctOf(goal))}% · 还差 ${fmt(remaining(goal))}</span></span>
             <span class="home-goal-bar"><span style="width:${pctOf(goal)}%"></span></span>
-            <span class="home-goal-pct">${daysLeft(goal.deadline) > 0 ? Math.round(daysLeft(goal.deadline)) + ' 天' : '已到期'}</span>
+            <span class="home-goal-pct">${pMode ? etaLabel(goal, true) : (daysLeft(goal.deadline) > 0 ? Math.round(daysLeft(goal.deadline)) + ' 天' : '已到期')}</span>
           </button>`).join('')}
         </div>
       </section>` : ''}
@@ -2071,41 +2175,48 @@
   }
 
   function goalsPage() {
-    const goals = state.goals.slice().sort((a,b) => a.priority - b.priority || daysLeft(a.deadline) - daysLeft(b.deadline));
-    const active = goals.filter(g => g.saved < g.amount);
+    const pMode = isP();
+    const goals = state.goals.slice().sort((a, b) => a.priority - b.priority || daysLeft(a.deadline) - daysLeft(b.deadline));
+    const active = goals.filter(g => g.saved < g.amount && !g.paused);
+    const paused = goals.filter(g => g.saved < g.amount && g.paused);
     const complete = goals.filter(g => g.saved >= g.amount);
     const maxNeed = Math.max(1, ...active.map(g => monthlyNeed(g)));
     const cap = state.user.monthlyCapacity;
     const gap = Math.max(0, totalMonthly() - cap);
+    const recent = recentSavedTotal();
     return `
     <section class="page-enter">
       <header class="page-head">
         <div class="page-head-main">
-          <div class="eyebrow"><i class="live-dot"></i> GOAL PORTFOLIO · 目标组合</div>
-          <h1>你想要的，<br>都值得被立项。</h1>
-          <p class="sub">优先级不是“哪个更重要”，而是“现在先为哪个负责”。</p>
+          <div class="eyebrow"><i class="live-dot"></i> GOAL PORTFOLIO · ${pMode ? '愿望组合' : '目标组合'} <button class="mode-chip" data-action="toggle-mode">${pMode ? '随心模式' : '教练模式'}</button></div>
+          <h1>${pMode ? '你想要的，<br>都可以慢慢来。' : '你想要的，<br>都值得被立项。'}</h1>
+          <p class="sub">${pMode ? '随心模式：不设截止，不用同时推进。想存的时候再存；不想按计划走，就先放一放。' : '优先级不是“哪个更重要”，而是“现在先为哪个负责”。'}</p>
         </div>
         <div class="head-actions"><button class="btn btn-primary" data-action="open-new-goal">${icon('plus')} 新建目标</button></div>
       </header>
 
       <section class="portfolio-panel panel">
         <div class="portfolio-copy">
-          <div class="kicker">CFO DIAGNOSIS / 组合诊断</div>
-          <h2>${gap > 0 ? '目标在跑，现金流有点喘。' : '组合健康，节奏刚刚好。'}</h2>
-          <p>${gap > 0 ? `同时推进 ${active.length} 个目标，每月需要 ${fmt(totalMonthly())}，比你的储蓄力高 ${fmt(gap)}。不是要你更努力，是先决定什么暂时不做。` : `每月需要 ${fmt(totalMonthly())}，储蓄力 ${fmt(cap)}。还有余量，建议把余量留给意外，而不是立刻加目标。`}</p>
-          <div class="portfolio-pressure"><strong>${pressure().toFixed(1)}×</strong><span>组合压力<br>月供 / 储蓄力</span></div>
-          <button class="btn btn-sm btn-dark" data-action="open-plan" style="margin-top:14px">${icon('sparkles')} 让 AI CFO 重排优先级</button>
+          <div class="kicker">${pMode ? 'YOUR PACE / 随心模式' : 'CFO DIAGNOSIS / 组合诊断'}</div>
+          <h2>${pMode ? '不着急，按自己的速度来。' : gap > 0 ? '目标在跑，现金流有点喘。' : '组合健康，节奏刚刚好。'}</h2>
+          <p>${pMode ? `现在有 ${active.length} 个正在养的愿望。不需要同时推进，也不用给自己排月供；想存的时候再存。` : gap > 0 ? `同时推进 ${active.length} 个目标，每月需要 ${fmt(totalMonthly())}，比你的储蓄力高 ${fmt(gap)}。不是要你更努力，是先决定什么暂时不做。` : `每月需要 ${fmt(totalMonthly())}，储蓄力 ${fmt(cap)}。还有余量，建议把余量留给意外，而不是立刻加目标。`}</p>
+          <div class="portfolio-pressure"><strong>${pMode ? active.length : pressure().toFixed(1) + '×'}</strong><span>${pMode ? '个愿望<br>都不设截止' : '组合压力<br>月供 / 储蓄力'}</span></div>
+          ${pMode
+            ? `<button class="btn btn-sm btn-dark" data-action="toggle-mode" style="margin-top:14px">${icon('target')} 切换到教练模式</button>`
+            : `<button class="btn btn-sm btn-dark" data-action="open-plan" style="margin-top:14px">${icon('sparkles')} 让 AI CFO 重排优先级</button>`}
         </div>
         <div class="portfolio-bars">
-          ${active.map(g => `<div class="portfolio-bar-row" style="--gc:${g.color}"><span>${esc(g.title)}</span><div class="bar"><span style="width:${clamp(monthlyNeed(g) / maxNeed * 100, 2, 100)}%"></span></div><strong>${fmt(monthlyNeed(g))}</strong></div>`).join('') || '<div class="tiny">暂无进行中的目标。</div>'}
-          <div class="portfolio-total"><span>组合月供合计</span><strong>${fmt(totalMonthly())} / 月</strong></div>
-          <div class="portfolio-total" style="border-top:0;padding-top:0"><span>你的储蓄力</span><strong>${fmt(cap)} / 月</strong></div>
-          <div class="portfolio-total" style="border-top:0;padding-top:0"><span>建议聚焦</span><strong>${active.length > 2 ? '前 2 个目标' : '当前目标'}</strong></div>
+          ${pMode
+            ? active.map(g => `<div class="portfolio-bar-row" style="--gc:${g.color}"><span>${esc(g.title)}</span><div class="bar"><span style="width:${clamp(pctOf(g), 2, 100)}%"></span></div><strong>${Math.round(pctOf(g))}%</strong></div>`).join('') || '<div class="tiny">暂无正在养的愿望。</div>'
+            : active.map(g => `<div class="portfolio-bar-row" style="--gc:${g.color}"><span>${esc(g.title)}</span><div class="bar"><span style="width:${clamp(monthlyNeed(g) / maxNeed * 100, 2, 100)}%"></span></div><strong>${fmt(monthlyNeed(g))}</strong></div>`).join('') || '<div class="tiny">暂无进行中的目标。</div>'}
+          <div class="portfolio-total"><span>${pMode ? '最近 30 天存入' : '组合月供合计'}</span><strong>${pMode ? fmt(recent) : `${fmt(totalMonthly())} / 月`}</strong></div>
+          <div class="portfolio-total" style="border-top:0;padding-top:0"><span>${pMode ? '正在养' : '你的储蓄力'}</span><strong>${pMode ? `${active.length} 个愿望` : `${fmt(cap)} / 月`}</strong></div>
+          <div class="portfolio-total" style="border-top:0;padding-top:0"><span>${pMode ? '截止日' : '建议聚焦'}</span><strong>${pMode ? '不设' : active.length > 2 ? '前 2 个目标' : '当前目标'}</strong></div>
         </div>
       </section>
 
       <section class="section">
-        <div class="section-head"><h2>进行中 <span class="count">${active.length}</span></h2><a href="#ledger">看资金记录 →</a></div>
+        <div class="section-head"><h2>${pMode ? '正在养' : '进行中'} <span class="count">${active.length}</span></h2><a href="#ledger">看资金记录 →</a></div>
         <div class="goal-list">
           ${active.map(g => {
             const p = pctOf(g);
@@ -2113,25 +2224,37 @@
               <div class="art-wrap">${artBlock(g)}</div>
               <div class="goal-row-body">
                 <div class="goal-row-head">
-                  <div><div class="goal-meta">${priorityPill(g)}<span style="margin-left:8px">${formatDate(g.deadline)} 截止</span></div><h3>${esc(g.title)}</h3><p class="quote">“${esc(g.why)}”</p></div>
+                  <div><div class="goal-meta">${pMode ? '<span>不设截止</span>' : `${priorityPill(g)}<span style="margin-left:8px">${formatDate(g.deadline)} 截止</span>`}</div><h3>${esc(g.title)}</h3><p class="quote">“${esc(g.why)}”</p></div>
                   <span class="badge badge-soft">${Math.round(p)}%</span>
                 </div>
                 <div class="bar" style="margin-top:12px"><span style="width:${p}%;background:${esc(g.color)}"></span></div>
                 <div class="goal-row-progress">
                   <div class="metric"><span>已攒</span><strong>${fmt(g.saved)}</strong></div>
                   <div class="metric"><span>还差</span><strong>${fmt(remaining(g))}</strong></div>
-                  <div class="metric"><span>每月需存</span><strong>${fmt(monthlyNeed(g))}</strong></div>
-                  <div class="metric"><span>剩余时间</span><strong>${daysLeft(g.deadline) > 0 ? Math.round(daysLeft(g.deadline)) + ' 天' : '已到期'}</strong></div>
+                  <div class="metric"><span>${pMode ? '预计' : '每月需存'}</span><strong>${pMode ? etaLabel(g, true) : fmt(monthlyNeed(g))}</strong></div>
+                  <div class="metric"><span>${pMode ? '最近 30 天' : '剩余时间'}</span><strong>${pMode ? fmt(recentSavedFor(g)) : daysLeft(g.deadline) > 0 ? Math.round(daysLeft(g.deadline)) + ' 天' : '已到期'}</strong></div>
                 </div>
                 <div class="goal-row-actions">
                   <button class="btn btn-sm btn-primary" data-action="open-goal" data-id="${g.id}">查看计划 ${icon('arrowRight')}</button>
-                  <button class="btn btn-sm" data-action="open-tx" data-goal="${g.id}">${icon('plus')} 存入一笔</button>
+                  <button class="btn btn-sm" data-action="open-tx" data-goal="${g.id}">${icon('plus')} ${pMode ? '随手存' : '存入一笔'}</button>
+                  ${pMode ? `<button class="btn btn-sm btn-ghost" data-action="toggle-pause" data-id="${g.id}">先放一放</button>` : ''}
                 </div>
               </div>
             </article>`;
-          }).join('') || `<div class="empty"><div class="empty-mark">野</div><h3>还没有进行中的目标</h3><p>先写下你想要的东西，以及为什么是它。野心不怕大，怕的是没立项。</p><button class="btn btn-primary" data-action="open-new-goal">${icon('plus')} 新建第一个目标</button></div>`}
+          }).join('') || `<div class="empty"><div class="empty-mark">野</div><h3>${paused.length ? '暂时没有正在养的愿望' : '还没有进行中的目标'}</h3><p>${paused.length ? '它们只是先放一放，想继续时再捡起来。' : '先写下你想要的东西，以及为什么是它。野心不怕大，怕的是没立项。'}</p><button class="btn btn-primary" data-action="open-new-goal">${icon('plus')} 新建目标</button></div>`}
         </div>
       </section>
+
+      ${paused.length ? `<section class="section">
+        <div class="section-head"><h2>先放一放 <span class="count">${paused.length}</span></h2><span class="tiny">不是失败，只是先放一放</span></div>
+        <div class="home-goal-list">
+          ${paused.map(g => `<div class="home-goal-row paused-row" data-action="open-goal" data-id="${g.id}" tabindex="0" role="button" style="--gc:${g.color}">
+            <span class="home-goal-dot"></span>
+            <span class="home-goal-main"><strong>${esc(g.title)}</strong><span>${Math.round(pctOf(g))}% · 已暂停</span></span>
+            <button class="btn btn-sm btn-ghost" data-action="toggle-pause" data-id="${g.id}">捡起来</button>
+          </div>`).join('')}
+        </div>
+      </section>` : ''}
 
       ${complete.length ? `<section class="section"><div class="section-head"><h2>已兑现 <span class="count">${complete.length}</span></h2></div><div class="goal-grid">${complete.map((g,i) => goalCard(g,i)).join('')}</div></section>` : ''}
     </section>`;
@@ -2379,6 +2502,7 @@
     if (companyName) companyName.textContent = `${state.user.name}的野心公司`;
     if (companyMeta) companyMeta.textContent = `成立于 2026.09 · ${state.user.city}`;
     if (cfoStatus) cfoStatus.innerHTML = `<i class="live-dot"></i> 在线 · 已读 ${state.goals.length} 个目标`;
+    $$('.mode-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === state.user.mode));
     if (!location.hash) { try { history.replaceState(null, '', '#dashboard'); } catch (err) { /* file:// may restrict this */ } }
     if (modal) renderModal();
   }
@@ -2389,6 +2513,7 @@
   let modal = null;
   let wizard = null;
   let txDraft = null;
+  let budgetDraft = null;
   let profileDraft = null;
   let jobDraft = null;
   let assessmentDraft = null;
@@ -2397,6 +2522,7 @@
   let ledgerFilter = 'all';
   let previousFocus = null;
   let welcomeVisible = false;
+  let welcomeMode = 'j';
 
   function openModal(type, data = {}) {
     if (!modal) previousFocus = document.activeElement;
@@ -2440,6 +2566,7 @@
     let content = '';
     if (modal.type === 'wizard') content = wizardModal();
     if (modal.type === 'tx') content = txModal();
+    if (modal.type === 'budget') content = budgetModal();
     if (modal.type === 'goal') content = goalDetailModal(modal.data.id);
     if (modal.type === 'gig') content = gigModal(modal.data.id);
     if (modal.type === 'profile') content = profileModal();
@@ -2470,7 +2597,7 @@
   function openWizard() {
     wizard = {
       step: 1, presetIndex: null, custom: false,
-      title: '', subtitle: '', amount: '', why: '', priority: 1,
+      title: '', subtitle: '', amount: '', why: '', configNote: '', priority: isP() ? 2 : 1,
       deadline: addMonths(12), deadlineMonths: 12, art: 'flag', color: '#2846FF', category: '自定义',
       photo: null, photoFocus: null, photoCredit: null,
       generating: false, error: ''
@@ -2496,7 +2623,8 @@
 
   function wizardModal() {
     if (!wizard) return '';
-    const steps = ['想要','初心','期限','计划'];
+    const pMode = isP();
+    const steps = pMode ? ['想要','初心','大概','心愿卡'] : ['想要','初心','期限','计划'];
     const pct = Math.round((wizard.step / 4) * 100);
     let body = '';
     if (wizard.step === 1) {
@@ -2505,7 +2633,7 @@
           ${artThumb(p)}
           <strong>${esc(p.title)}</strong>
           <span>${esc(p.subtitle)}</span>
-          <b>${fmt(p.amount)}</b>
+          <b>${fmt(p.amount)} <small>${esc(p.priceKind || '参考价')} · 可改</small></b>
         </button>`).join('')}
         <button class="preset custom ${wizard.custom ? 'selected' : ''}" data-action="wizard-custom">
           <span class="custom-plus">${icon('plus')}</span>
@@ -2521,18 +2649,45 @@
       </div>`;
     }
     if (wizard.step === 2) {
+      const preset = wizard.presetIndex != null && !wizard.custom ? PRESETS[wizard.presetIndex] : null;
+      const refAmount = preset ? preset.amount : Number(wizard.amount) || 0;
+      const priceKind = preset ? preset.priceKind || '参考价' : '参考价';
+      const priceNote = preset ? preset.priceNote || '目标金额只是一个估算。按你查到的实际价格填。' : '目标金额只是一个估算。按你查到的实际价格填；手头紧的话，也可以先填一个下限。';
+      const priceLink = preset ? preset.priceLink : null;
+      const configPlaceholder = preset ? preset.configPlaceholder || '例如：具体配置 / 数量 / 季节' : '例如：具体配置 / 数量 / 季节';
       body = `<div class="field" style="margin-top:0">
         <label>为什么是它？<small>写具体一点，未来的你会感谢现在的你</small></label>
         <textarea data-wizard-field="why" data-autofocus placeholder="例如：我想在 30 岁前，带爸妈去一次海边。他们总说下次，我想把这个下次定下来。">${esc(wizard.why)}</textarea>
         <div class="why-chips">
           ${['为了自由','为了家人','为了证明自己','为了体验','为了不再将就'].map(t => `<button class="why-chip" data-action="wizard-why-chip" data-text="${t}">${t}</button>`).join('')}
         </div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-head"><div><div class="kicker">BUDGET / 预算校准</div><strong>${esc(priceKind)}不是最终价。</strong></div><span class="badge badge-soft">可改</span></div>
+        <p class="budget-note">${esc(priceNote)}</p>
+        <div class="budget-amount">
+          <label>你的目标金额 <small>按你真正要买的配置填</small></label>
+          <div class="amount-wrap"><span class="currency">¥</span><input class="input amount-input" type="number" min="1" inputmode="decimal" data-wizard-field="amount" value="${esc(wizard.amount)}"></div>
+        </div>
+        <div class="quick-budget">
+          <button data-action="wizard-budget" data-factor="0.9">参考价 −10%</button>
+          <button data-action="wizard-budget" data-factor="1">参考价 ${fmt(refAmount)}</button>
+          <button data-action="wizard-budget" data-factor="1.1">+10% 浮动</button>
+        </div>
+        ${priceLink ? `<a class="budget-link" href="${esc(priceLink)}" target="_blank" rel="noopener">去官网查配置价 ${icon('arrowUpRight')}</a>` : ''}
+        <div class="field"><label>预算备注 <small>配置 / 人数 / 季节，可选</small></label><input class="input" data-wizard-field="configNote" placeholder="${esc(configPlaceholder)}" value="${esc(wizard.configNote || '')}"></div>
       </div>`;
     }
     if (wizard.step === 3) {
       const temp = { ...wizard, amount: Number(wizard.amount) || 0, saved: 0, deadline: wizard.deadline };
       const preview = planFor(temp);
-      body = `<div class="field" style="margin-top:0"><label>它对你有多重要？</label>
+      body = pMode ? `<div class="field" style="margin-top:0"><label>大概什么时候想拿到？<small>不着急也行</small></label>
+        <div class="deadline-chips">
+          ${[[6,'6 个月'],[12,'1 年'],[36,'3 年'],[60,'5 年']].map(([m,l]) => `<button class="why-chip ${wizard.deadlineMonths === m ? 'selected' : ''}" style="border-style:solid" data-action="wizard-deadline" data-months="${m}">${l}</button>`).join('')}
+        </div>
+        <input class="input" type="date" data-wizard-field="deadline" value="${esc(wizard.deadline)}" min="${localISO()}" style="margin-top:9px">
+        <div class="tx-hint" style="background:rgba(40,70,255,.055);border-color:rgba(40,70,255,.14);color:#39468C">${icon('info')}<span>随心模式不会用这个日期催你。它只用来估算“大概什么时候能到”，之后想调整再说。</span></div>
+      </div>` : `<div class="field" style="margin-top:0"><label>它对你有多重要？</label>
         <div class="priority-grid">
           ${[1,2,3].map(n => `<button class="priority-option ${wizard.priority === n ? 'selected' : ''}" data-action="wizard-priority" data-value="${n}"><strong>${PRIORITY[n].short} · ${PRIORITY[n].label}</strong><span>${PRIORITY[n].desc}</span></button>`).join('')}
         </div>
@@ -2547,7 +2702,34 @@
     }
     if (wizard.step === 4) {
       if (wizard.generating) {
-        body = `<div class="generating"><div class="spinner"></div><strong>AI CFO 正在拆解目标…</strong><span>正在把你的期限、储蓄力和优先级放进同一张表</span></div>`;
+        body = pMode
+          ? `<div class="generating"><div class="spinner"></div><strong>正在收下这个愿望…</strong><span>不用拆解计划，先给它一个位置。</span></div>`
+          : `<div class="generating"><div class="spinner"></div><strong>AI CFO 正在拆解目标…</strong><span>正在把你的期限、储蓄力和优先级放进同一张表</span></div>`;
+      } else if (pMode) {
+        const temp = { ...wizard, amount: Number(wizard.amount) || 0, saved: 0, deadline: wizard.deadline };
+        body = `<div class="plan-hero">
+          ${wizard.photo ? artBlock(temp, { dark: true, hidePct: true }) : `<div class="art" style="--goal-color:${wizard.color};--goal-soft:${hexToRgba(wizard.color,.12)};--p:0%">${artMarkup(wizard.art, wizard.color)}</div>`}
+          <div class="plan-hero-copy">
+            <div class="modal-kicker" style="color:rgba(255,255,255,.45);margin:0">YOUR WISH / 愿望卡片</div>
+            <h3>${esc(wizard.title)}</h3>
+            <p>${esc(wizard.why)}</p>
+            <span class="stamp">不必按表</span>
+          </div>
+        </div>
+        <div class="plan-metrics">
+          <div class="plan-metric"><span>目标金额</span><strong>${fmt(wizard.amount)}</strong></div>
+          <div class="plan-metric"><span>截止日</span><strong>不设</strong></div>
+        </div>
+        <div class="plan-callout" style="border-color:rgba(22,116,92,.25)">
+          ${icon('check')}
+          <div><strong style="color:var(--green)">没有月供，也不会有连续打卡。</strong><p>你想存就存，不想存就先看看。日期只是估算参考；先放一放也不会丢。</p></div>
+        </div>
+        <div class="plan-actions-list"><h4>如果今天想做点什么</h4><ul>
+          <li><i>1</i><span>先存 9.9，或者先不存；金额不重要。</span></li>
+          <li><i>2</i><span>给它写一句“为什么”，比排计划更重要。</span></li>
+          <li><i>3</i><span>去搞钱实验室看看有没有 7 天小实验。</span></li>
+        </ul></div>
+        ${wizard.error ? `<div class="tx-hint" style="background:rgba(255,90,54,.06);border-color:rgba(255,90,54,.18);color:#8A3B2A;margin-top:10px">${icon('alert')}<span>${esc(wizard.error)}</span></div>` : ''}`;
       } else {
         const temp = { ...wizard, amount: Number(wizard.amount) || 0, saved: 0, deadline: wizard.deadline };
         const plan = planFor(temp);
@@ -2580,8 +2762,8 @@
     }
     return `<div class="modal-head">
       <div class="modal-kicker">NEW PROJECT / 新的野心</div>
-      <h2>${wizard.step === 1 ? '先选一个，你真正想要的。' : wizard.step === 2 ? '为什么，是它？' : wizard.step === 3 ? '什么时候，要得到？' : '这是你的立项草案。'}</h2>
-      <p class="modal-sub">${wizard.step === 1 ? '别选“应该要”的，选那个你想到就会心跳的东西。' : wizard.step === 2 ? '这个“为什么”会在你想放弃时，替你说话。' : wizard.step === 3 ? '优先级决定先保哪个，期限决定每月要存多少。' : '不是许愿，是一份可以执行的计划。'}</p>
+      <h2>${wizard.step === 1 ? '先选一个，你真正想要的。' : wizard.step === 2 ? '为什么，是它？' : wizard.step === 3 ? (pMode ? '大概什么时候想拿到？' : '什么时候，要得到？') : (pMode ? '这是你的愿望卡片。' : '这是你的立项草案。')}</h2>
+      <p class="modal-sub">${wizard.step === 1 ? '别选“应该要”的，选那个你想到就会心跳的东西。' : wizard.step === 2 ? (pMode ? '这个“为什么”会在你想放弃时替你说话。预算不用精确，填个大概就好。' : '这个“为什么”会在你想放弃时替你说话。预算不是写死的，按实际配置改。') : wizard.step === 3 ? (pMode ? '不着急也行，先选一个大概时间；日期只用来估算参考。' : '优先级决定先保哪个，期限决定每月要存多少。') : (pMode ? '不用排计划，也可以先养起来。' : '不是许愿，是一份可以执行的计划。')}</p>
     </div>
     <div class="wizard-progress">${[1,2,3,4].map(n => `<span class="${n <= wizard.step ? 'done' : ''}"></span>`).join('')}</div>
     <div class="wizard-steps">${steps.map((s,i) => `<div class="wizard-step ${wizard.step === i+1 ? 'active' : ''}"><i>${i+1}</i><span>${s}</span></div>`).join('')}</div>
@@ -2590,7 +2772,7 @@
     <div class="modal-actions">
       ${wizard.step > 1 ? `<button class="btn btn-ghost" data-action="wizard-back">${icon('arrowRight', 'flip')} 上一步</button>` : `<span class="tiny">所有金额仅用于本地演示</span>`}
       <div class="right">
-        ${wizard.step < 4 ? `<button class="btn btn-primary" data-action="wizard-next">下一步 ${icon('arrowRight')}</button>` : `<button class="btn btn-primary" data-action="wizard-confirm" ${wizard.generating ? 'disabled' : ''}>确认立项 ${icon('check')}</button>`}
+        ${wizard.step < 4 ? `<button class="btn btn-primary" data-action="wizard-next">下一步 ${icon('arrowRight')}</button>` : `<button class="btn btn-primary" data-action="wizard-confirm" ${wizard.generating ? 'disabled' : ''}>${pMode ? '收下这个愿望' : '确认立项'} ${icon('check')}</button>`}
       </div>
     </div>`;
   }
@@ -2608,6 +2790,7 @@
     }
     if (wizard.step === 2) {
       if (wizard.why.trim().length < 6) { wizard.error = '多写几个字吧，至少 6 个字。未来的你需要这句话。'; return false; }
+      if (!Number(wizard.amount) || Number(wizard.amount) <= 0) { wizard.error = '填一个大于 0 的目标金额。'; return false; }
       return true;
     }
     if (wizard.step === 3) {
@@ -2653,6 +2836,7 @@
     wizard.title = p.title;
     wizard.subtitle = p.subtitle;
     wizard.amount = p.amount;
+    wizard.configNote = p.subtitle || '';
     wizard.art = p.art;
     wizard.color = p.color;
     wizard.category = p.category;
@@ -2677,6 +2861,7 @@
       priority: wizard.priority,
       deadline: wizard.deadline,
       why: wizard.why.trim(),
+      configNote: wizard.configNote ? wizard.configNote.trim() : '',
       art: wizard.art,
       color: wizard.color,
       photo: wizard.photo || null,
@@ -2689,12 +2874,62 @@
     closeModal();
     if (location.hash !== '#goals') location.hash = '#goals'; else render();
     confetti();
-    toast(`「${goal.title}」已立项。第一笔，从今天开始。`, 'success');
+    toast(isP() ? `「${goal.title}」已收下。想存的时候再存。` : `「${goal.title}」已立项。第一笔，从今天开始。`, 'success');
   }
 
   /* ============================================================
      记一笔
      ============================================================ */
+  function openBudget(goalId) {
+    const goal = goalById(goalId);
+    if (!goal) return;
+    budgetDraft = { goalId, amount: goal.amount, configNote: goal.configNote || '' };
+    openModal('budget');
+  }
+
+  function budgetModal() {
+    if (!budgetDraft) return '';
+    const goal = goalById(budgetDraft.goalId);
+    if (!goal) return '';
+    return `<div class="modal-head">
+      <div class="modal-kicker">BUDGET / 调整预算 <span class="badge badge-soft">随时可改</span></div>
+      <h2>${esc(goal.title)}，多少钱？</h2>
+      <p class="modal-sub">电子产品配置不同，价格会差很多；车还要算落地。按你现在查到的实际价格改，已存的钱不会变。</p>
+    </div>
+    <div class="budget-card" style="margin-top:0">
+      <div class="budget-head"><div><div class="kicker">TARGET / 目标金额</div><strong>不是写死的，按你的配置来。</strong></div></div>
+      <div class="budget-amount">
+        <label>目标金额 <small>含你选定的配置 / 落地费用</small></label>
+        <div class="amount-wrap"><span class="currency">¥</span><input class="input amount-input" type="number" min="1" inputmode="decimal" data-budget-field="amount" data-autofocus value="${esc(budgetDraft.amount)}"></div>
+      </div>
+      <div class="quick-budget">
+        <button data-action="budget-factor" data-factor="0.9">−10%</button>
+        <button data-action="budget-factor" data-factor="1">回到当前预算</button>
+        <button data-action="budget-factor" data-factor="1.1">+10% 浮动</button>
+      </div>
+      <div class="field"><label>预算备注 <small>可选</small></label><input class="input" data-budget-field="configNote" placeholder="例如：M4 Pro / 48GB / 1TB，或 Pro 版含落地" value="${esc(budgetDraft.configNote)}"></div>
+      <p class="budget-note">上次金额 ${fmt(goal.amount)}；已存 ${fmt(goal.saved)}。改小到低于已存金额，会自动变成已兑现。</p>
+    </div>
+    <div class="modal-actions">
+      <span class="tiny">金额只影响目标，不会改动已有账本。</span>
+      <div class="right"><button class="btn btn-primary" data-action="budget-save">保存预算 ${icon('arrowRight')}</button></div>
+    </div>`;
+  }
+
+  function saveBudget() {
+    if (!budgetDraft) return;
+    const goal = goalById(budgetDraft.goalId);
+    if (!goal) return;
+    const amount = Math.round(Number(budgetDraft.amount));
+    if (!amount || amount <= 0) { toast('填一个大于 0 的目标金额。', 'error'); return; }
+    goal.amount = amount;
+    goal.configNote = budgetDraft.configNote ? budgetDraft.configNote.trim() : '';
+    save();
+    closeModal();
+    render();
+    toast('预算已更新。', 'success');
+  }
+
   function openTx(goalId = null, type = 'save') {
     const fallback = goalId || (activeGoals()[0] || state.goals[0] || {}).id;
     if (!state.goals.length) { openWizard(); return; }
@@ -2704,17 +2939,20 @@
 
   function txModal() {
     if (!txDraft) return '';
+    const pMode = isP();
     const typeMeta = {
-      save: { icon: 'coins', title: '攒入', desc: '固定储蓄 / 接单收入' },
+      save: { icon: 'coins', title: pMode ? '随手存' : '攒入', desc: pMode ? '9.9 也算 / 想存就存' : '固定储蓄 / 接单收入' },
       windfall: { icon: 'sparkles', title: '一笔横财', desc: '奖金 / 尾款 / 红包' },
       setback: { icon: 'alert', title: '一次退展', desc: '维修 / 随礼 / 意外支出' }
     };
     const goal = goalById(txDraft.goalId) || state.goals[0];
-    const quick = txDraft.type === 'setback' ? [100, 500, 800, 1500] : [500, 1000, 2000, Math.max(100, Math.round(monthlyNeed(goal) / 100) * 100)];
+    const quick = txDraft.type === 'setback'
+      ? [100, 500, 800, 1500]
+      : pMode ? [9.9, 52, 100, 500] : [500, 1000, 2000, Math.max(100, Math.round(monthlyNeed(goal) / 100) * 100)];
     return `<div class="modal-head">
       <div class="modal-kicker">COMPANY LEDGER / 记一笔</div>
-      <h2>${txDraft.type === 'setback' ? '没关系，先记下来。' : txDraft.type === 'windfall' ? '横财入账，准备加速。' : '今天，也为目标存一点。'}</h2>
-      <p class="modal-sub">${txDraft.type === 'setback' ? '退展不是失败，是经营成本。记录实际从目标里撤出的金额。' : '每一笔都会进入公司账本，也会改变目标显形的进度。'}</p>
+      <h2>${txDraft.type === 'setback' ? '没关系，先记下来。' : txDraft.type === 'windfall' ? '横财入账，准备加速。' : pMode ? '想存多少，就存多少。' : '今天，也为目标存一点。'}</h2>
+      <p class="modal-sub">${txDraft.type === 'setback' ? '退展不是失败，是经营成本。记录实际从目标里撤出的金额。' : pMode ? '不设月供，也不会有连续打卡。9.9 也算，今天不想存也没关系。' : '每一笔都会进入公司账本，也会改变目标显形的进度。'}</p>
     </div>
     <div class="tx-type-grid">
       ${Object.entries(typeMeta).map(([k,v]) => `<button class="tx-type ${txDraft.type === k ? 'selected' : ''}" data-action="tx-type" data-type="${k}"><strong>${icon(v.icon)}${v.title}</strong><span>${v.desc}</span></button>`).join('')}
@@ -2727,15 +2965,15 @@
     <div class="field">
       <label>放进哪个目标？</label>
       <div class="goal-select-grid">
-        ${state.goals.map(g => `<button class="goal-select ${txDraft.goalId === g.id ? 'selected' : ''}" data-action="tx-goal" data-id="${g.id}"><span class="goal-dot" style="--gc:${g.color}"></span><span class="goal-select-main"><strong>${esc(g.title)}</strong><span>${Math.round(pctOf(g))}% · 还差 ${fmt(remaining(g))}</span></span><b>${fmt(monthlyNeed(g))}/月</b></button>`).join('')}
+        ${state.goals.map(g => `<button class="goal-select ${txDraft.goalId === g.id ? 'selected' : ''}" data-action="tx-goal" data-id="${g.id}"><span class="goal-dot" style="--gc:${g.color}"></span><span class="goal-select-main"><strong>${esc(g.title)}</strong><span>${Math.round(pctOf(g))}% · 还差 ${fmt(remaining(g))}</span></span><b>${pMode ? etaLabel(g, true) : `${fmt(monthlyNeed(g))}/月`}</b></button>`).join('')}
       </div>
     </div>
-    <div class="field"><label>备注 <small>可选</small></label><input class="input" data-tx-field="note" placeholder="${txDraft.type === 'windfall' ? '例如：项目尾款 / 年会红包' : txDraft.type === 'setback' ? '例如：电脑维修 / 朋友婚礼' : '例如：本月固定攒入'}" value="${esc(txDraft.note)}"></div>
+    <div class="field"><label>备注 <small>可选</small></label><input class="input" data-tx-field="note" placeholder="${txDraft.type === 'windfall' ? '例如：项目尾款 / 年会红包' : txDraft.type === 'setback' ? '例如：电脑维修 / 朋友婚礼' : pMode ? '例如：今天心情好 / 随手存一点' : '例如：本月固定攒入'}" value="${esc(txDraft.note)}"></div>
     ${txDraft.type === 'windfall' ? `<div class="tx-hint">${icon('sparkles')}<span>建议：先补给最接近到期的目标，再考虑长期目标。横财是加速器，不是生活升级券。</span></div>` : ''}
     ${txDraft.type === 'setback' ? `<div class="tx-hint" style="background:rgba(255,90,54,.06);border-color:rgba(255,90,54,.18);color:#8A3B2A">${icon('info')}<span>如果这笔钱不是从目标账户里出的，不用记在这里。我们只记录真正影响目标余额的部分。</span></div>` : ''}
     <div class="modal-actions">
       <span class="tiny">${goal ? `目标「${esc(goal.title)}」当前 ${fmt(goal.saved)}` : ''}</span>
-      <div class="right"><button class="btn btn-primary" data-action="tx-submit" ${!Number(txDraft.amount) ? 'disabled' : ''}>${txDraft.type === 'setback' ? '记录退展' : '确认入账'} ${icon('arrowRight')}</button></div>
+      <div class="right"><button class="btn btn-primary" data-action="tx-submit" ${!Number(txDraft.amount) ? 'disabled' : ''}>${txDraft.type === 'setback' ? '记录退展' : pMode ? '收下' : '确认入账'} ${icon('arrowRight')}</button></div>
     </div>`;
   }
 
@@ -2769,6 +3007,16 @@
   /* ============================================================
      目标详情
      ============================================================ */
+  function togglePause(id) {
+    const goal = goalById(id);
+    if (!goal) return;
+    goal.paused = !goal.paused;
+    save();
+    closeModal();
+    render();
+    toast(goal.paused ? '先放一放，它不会消失。' : '欢迎回来，想存就存。', 'success');
+  }
+
   function openGoal(id) {
     if (!goalById(id)) return;
     openModal('goal', { id });
@@ -2780,25 +3028,40 @@
     const p = pctOf(g);
     const plan = planFor(g);
     const done = g.saved >= g.amount;
+    const pMode = isP();
+    const paused = !!g.paused;
     const txs = state.transactions.filter(t => t.goalId === g.id).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 5);
+    const status = paused ? '已暂停' : done ? '已兑现' : pMode ? '随心' : '进行中';
+    const planCopy = done
+      ? '这笔钱已经完成它的使命。去兑现那个“为什么”吧。'
+      : paused
+        ? '先放一放，不是失败。想继续的时候再捡起来。'
+        : pMode
+          ? g.saved <= 0
+            ? '还没开始，想存的时候再存。'
+            : `${etaLabel(g)}。不用按表走；想继续时再捡起来。`
+          : plan.gap > 0
+            ? `按当前期限，每月比储蓄力多 ${fmt(plan.gap)}。可以延长期限，或去搞钱实验室找一个补缺口的方向。`
+            : `按当前期限，每月 ${fmt(plan.monthly)}，在你的储蓄力范围内。`;
     return `<div class="modal-head">
-      <div class="modal-kicker">PROJECT FILE / 目标档案 <span class="badge ${done ? 'badge-lime' : 'badge-soft'}">${done ? '已兑现' : '进行中'}</span></div>
+      <div class="modal-kicker">PROJECT FILE / 目标档案 <span class="badge ${done ? 'badge-lime' : paused ? 'badge-soft' : pMode ? 'badge-soft' : 'badge-soft'}">${status}</span></div>
       <h2>${esc(g.title)}</h2>
-      <p class="modal-sub">${esc(g.subtitle || '')} · ${esc(g.category)} · 立项于 ${formatDate(g.createdAt || localISO())}</p>
+      <p class="modal-sub">${g.configNote ? '' : `${esc(g.subtitle || '')} · `}${esc(g.category)} · 立项于 ${formatDate(g.createdAt || localISO())}</p>
+      ${g.configNote ? `<p class="config-note">预算备注：${esc(g.configNote)}</p>` : ''}
     </div>
     <div class="detail-top">
       <div class="detail-art">${artBlock(g)}</div>
       <div class="detail-copy">
-        <div class="goal-meta">${priorityPill(g)}<span>${formatDate(g.deadline)} 截止</span></div>
+        <div class="goal-meta">${pMode ? '<span>不设截止</span>' : `${priorityPill(g)}<span>${formatDate(g.deadline)} 截止</span>`}</div>
         <p class="quote">“${esc(g.why)}”</p>
         ${g.photoCredit ? `<p class="photo-credit">${esc(g.photoCredit)}</p>` : ''}
         <div class="detail-metrics">
           <div class="detail-metric"><span>已攒</span><strong>${fmt(g.saved)}</strong></div>
           <div class="detail-metric"><span>还差</span><strong>${fmt(remaining(g))}</strong></div>
-          <div class="detail-metric"><span>每月需存</span><strong>${fmt(monthlyNeed(g))}</strong></div>
-          <div class="detail-metric"><span>剩余时间</span><strong>${daysLeft(g.deadline) > 0 ? Math.round(daysLeft(g.deadline)) + ' 天' : '已到期'}</strong></div>
+          <div class="detail-metric"><span>${pMode ? '预计' : '每月需存'}</span><strong>${pMode ? etaLabel(g, true) : fmt(monthlyNeed(g))}</strong></div>
+          <div class="detail-metric"><span>${pMode ? '最近 30 天' : '剩余时间'}</span><strong>${pMode ? fmt(recentSavedFor(g)) : daysLeft(g.deadline) > 0 ? Math.round(daysLeft(g.deadline)) + ' 天' : '已到期'}</strong></div>
         </div>
-        <div class="detail-plan">${icon(plan.tone === 'good' ? 'check' : 'alert')}<div><strong>${done ? '目标已兑现' : plan.status}</strong><p>${done ? '这笔钱已经完成它的使命。去兑现那个“为什么”吧。' : plan.gap > 0 ? `按当前期限，每月比储蓄力多 ${fmt(plan.gap)}。可以延长期限，或去搞钱实验室找一个补缺口的方向。` : `按当前期限，每月 ${fmt(plan.monthly)}，在你的储蓄力范围内。`}</p></div></div>
+        <div class="detail-plan">${icon(done ? 'check' : paused ? 'info' : pMode ? 'sparkles' : plan.tone === 'good' ? 'check' : 'alert')}<div><strong>${done ? '目标已兑现' : paused ? '先放一放' : pMode ? '按自己的节奏' : plan.status}</strong><p>${planCopy}</p></div></div>
       </div>
     </div>
     ${done ? `<div class="complete-banner">${icon('check')}<div><strong>已兑现 · ${Math.round(p)}%</strong><span>把这张图存下来，然后去拍一张真正的照片。</span></div></div>` : ''}
@@ -2810,9 +3073,11 @@
       <div class="right" style="margin-left:0">
         <button class="btn btn-ghost" data-action="open-tx" data-goal="${g.id}" data-type="setback">${icon('alert')} 记录退展</button>
         <button class="btn btn-ghost" data-action="open-share" data-id="${g.id}">${icon('arrowUpRight')} 分享卡</button>
+        <button class="btn btn-ghost" data-action="open-budget" data-id="${g.id}">${icon('coins')} 调整预算</button>
+        ${pMode ? `<button class="btn btn-ghost" data-action="toggle-pause" data-id="${g.id}">${paused ? '重新捡起来' : '先放一放'}</button>` : ''}
       </div>
       <div class="right">
-        <button class="btn btn-primary" data-action="open-tx" data-goal="${g.id}">${icon('plus')} 存入一笔</button>
+        <button class="btn btn-primary" data-action="open-tx" data-goal="${g.id}">${icon('plus')} ${pMode ? '随手存一笔' : '存入一笔'}</button>
       </div>
     </div>`;
   }
@@ -3071,7 +3336,7 @@
     return `<div class="modal-head">
       <div class="modal-kicker">SHARE CARD / 目标显形卡</div>
       <h2>把你的“想要”，发出去。</h2>
-      <p class="modal-sub">这不是一张进度截图，是一张可以把初心、进度和期限放在一起的目标卡。保存后是 1080×1440 的 PNG。</p>
+      <p class="modal-sub">${isP() ? '这不是一张进度截图。它把初心、进度和你的节奏放在一起，不设截止。保存后是 1080×1440 的 PNG。' : '这不是一张进度截图，是一张可以把初心、进度和期限放在一起的目标卡。保存后是 1080×1440 的 PNG。'}</p>
     </div>
     <div class="share-stage">
       <article class="share-card" id="share-card" style="--goal-color:${goal.color};--goal-soft:${hexToRgba(goal.color, .075)}">
@@ -3088,14 +3353,14 @@
           <div class="share-progress-top"><span>已显形 ${progress}%</span><strong>${fmt(goal.saved)}<span style="font-family:var(--sans);font-size:9px;color:var(--muted)"> / ${fmt(goal.amount)}</span></strong></div>
           <div class="bar"><span style="width:${pctOf(goal)}%"></span></div>
         </div>
-        <div class="share-foot"><span>还差 <strong>${fmt(remaining(goal))}</strong></span><span>${formatDate(goal.deadline)} 兑现</span></div>
+        <div class="share-foot"><span>还差 <strong>${fmt(remaining(goal))}</strong></span><span>${isP() ? '不设截止 · 按自己的节奏' : `${formatDate(goal.deadline)} 兑现`}</span></div>
         <div class="share-sign"><span style="font-family:var(--serif);font-size:12px;color:var(--ink)">把想要，变成拥有。</span><span>CEO ${esc(state.user.name)}</span></div>
         ${goal.photoCredit ? `<div class="share-credit">${esc(goal.photoCredit)}</div>` : ''}
       </article>
     </div>
     <p class="share-tip">这张卡只包含目标、初心、金额和进度；不包含你的收入、账本或能力标签。</p>
     <div class="modal-actions">
-      <span class="tiny">分享卡是给你的目标一个公开的承诺。</span>
+      <span class="tiny">${isP() ? '分享卡只是记录，不是承诺；不想发也可以。' : '分享卡是给你的目标一个公开的承诺。'}</span>
       <div class="right">
         <button class="btn btn-ghost" data-action="copy-share" data-id="${goal.id}">${icon('edit')} 复制文案</button>
         <button class="btn btn-primary" data-action="save-share" data-id="${goal.id}">${icon('download')} 保存图片</button>
@@ -3363,7 +3628,7 @@
     ctx.textAlign = 'right';
     ctx.fillStyle = muted;
     ctx.font = '18px "SFMono-Regular","Roboto Mono",monospace';
-    ctx.fillText(`${formatDate(goal.deadline)} 兑现`, 1000, 1205);
+    ctx.fillText(isP() ? '不设截止 · 按自己的节奏' : `${formatDate(goal.deadline)} 兑现`, 1000, 1205);
     ctx.strokeStyle = 'rgba(23,21,18,.16)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -3435,6 +3700,41 @@
   }
 
   function planModal() {
+    if (isP()) {
+      const active = state.goals.filter(g => g.saved < g.amount && !g.paused).sort((a, b) => a.priority - b.priority);
+      const recent = recentSavedTotal();
+      return `<div class="modal-head">
+        <div class="modal-kicker">PACE CHECK / 随心模式 <span class="stamp">不设截止</span></div>
+        <h2>不用排表，看看节奏就好。</h2>
+        <p class="modal-sub">不设月供，也不要求你按计划走。这里只展示你最近的速度，以及按这个速度大概什么时候能到；不想存也没关系。</p>
+      </div>
+      <div class="detail-metrics" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+        <div class="detail-metric"><span>已锁定</span><strong>${fmt(totalSaved())}</strong></div>
+        <div class="detail-metric"><span>最近 30 天</span><strong>+${fmt(recent)}</strong></div>
+        <div class="detail-metric"><span>正在养</span><strong>${active.length} 个愿望</strong></div>
+      </div>
+      <div class="detail-tx" style="margin-top:16px">
+        <h4>你的节奏</h4>
+        ${active.map(g => `<div class="diag-row" style="grid-template-columns:96px minmax(0,1fr) 96px;--gc:${g.color}">
+          <span style="font-size:10px">${esc(g.title)}</span>
+          <div class="bar"><span style="width:${clamp(pctOf(g), 2, 100)}%"></span></div>
+          <strong>${etaLabel(g, true)}</strong>
+        </div>`).join('') || '<div class="ledger-empty">暂时没有正在养的愿望。</div>'}
+      </div>
+      <div class="plan-callout" style="margin-top:14px">${icon('sparkles')}<div><strong>不催你。</strong><p>想存就存，不想存就先看看。暂停也不是失败；这份节奏不是 KPI。</p></div></div>
+      <div class="plan-actions-list"><h4>如果今天想做点什么</h4><ul>
+        <li><i>1</i><span>给最想要的那个愿望随手存 9.9，不用设月供。</span></li>
+        <li><i>2</i><span>不想存的话，打开搞钱实验室找一个 7 天小实验。</span></li>
+        <li><i>3</i><span>或者什么都不做，明天再来。</span></li>
+      </ul></div>
+      <div class="modal-actions">
+        <span class="tiny">随心模式没有月供，也没有连续打卡。</span>
+        <div class="right">
+          <button class="btn btn-ghost" data-action="set-mode" data-mode="j">${icon('target')} 切换教练模式</button>
+          <button class="btn btn-primary" data-action="go-money">${icon('trending')} 去搞钱实验室</button>
+        </div>
+      </div>`;
+    }
     const goals = state.goals.slice().sort((a,b) => a.priority - b.priority || daysLeft(a.deadline) - daysLeft(b.deadline));
     const active = goals.filter(g => g.saved < g.amount);
     const cap = state.user.monthlyCapacity;
@@ -3503,7 +3803,14 @@
       <div class="about-card"><div class="num">HYPOTHESIS 01</div><strong>写下“为什么”，会提高开始率。</strong><p>用户愿意为一个具体的、带情绪的初心，而不是一个抽象数字，建立目标。</p></div>
       <div class="about-card"><div class="num">HYPOTHESIS 02</div><strong>物品逐渐显形，比百分比更有拉力。</strong><p>进度不是数字，而是“它正在来到你生活里”的视觉证据。</p></div>
       <div class="about-card"><div class="num">HYPOTHESIS 03</div><strong>用户愿意根据测评，在 7 天内做一个真实的小实验。</strong><p>但前提是方向具体、第一步足够小，而不是一份泛泛的“副业清单”。</p></div>
-      <div class="about-card"><div class="num">SCOPE</div><strong>当前原型做了什么。</strong><p>目标创建、AI 规则测算、物品显形、横财/退展、账本、能力标签、6 题搞钱测评、知识库引用、目标分享卡。</p></div>
+      <div class="about-card"><div class="num">SCOPE</div><strong>当前原型做了什么。</strong><p>目标创建（含预算校准/调整）、教练/随心双模式、AI 规则测算、物品显形、横财/退展、账本、能力标签、6 题搞钱测评、知识库引用、目标分享卡。</p></div>
+    </div>
+    <div class="about-mode">
+      <div><strong>你希望我怎么陪你？</strong><span>教练模式：截止日、月供、提醒；随心模式：不设截止、想存就存。</span></div>
+      <div class="mode-switch">
+        <button class="mode-btn ${state.user.mode === 'j' ? 'active' : ''}" data-action="set-mode" data-mode="j">教练</button>
+        <button class="mode-btn ${state.user.mode === 'p' ? 'active' : ''}" data-action="set-mode" data-mode="p">随心</button>
+      </div>
     </div>
     <div class="about-note">
       <strong>未做的部分：</strong>真实 RAG 检索与大模型调用、真实岗位与交易、身份审核、消息系统、支付与纠纷处理。<br>
@@ -3521,8 +3828,17 @@
   /* ============================================================
      首次进入引导
      ============================================================ */
+  function setMode(next) {
+    state.user.mode = next === 'p' ? 'p' : 'j';
+    save();
+    if (modal) closeModal();
+    render();
+    toast(state.user.mode === 'p' ? '已切换为随心模式。不设截止，想存就存。' : '已切换为教练模式。计划、月供和截止日都回来了。', 'success');
+  }
+
   function showWelcome() {
     if (modal) closeModal();
+    welcomeMode = state.user.mode === 'p' ? 'p' : 'j';
     welcomeVisible = true;
     document.body.classList.add('modal-open');
     const root = $('#welcome-root');
@@ -3537,9 +3853,20 @@
         <div class="welcome-kicker">FIRST TIME / 第一次来</div>
         <h2 id="welcome-title">不是记账本。</h2>
         <p class="welcome-sub">你写下想要的东西，它帮你算出每月存多少、什么时候能买到，并看着目标一点点显形。</p>
+        <div class="welcome-mode">
+          <div class="welcome-mode-head"><strong>你希望我怎么陪你？</strong><span>之后可以随时切换</span></div>
+          <div class="welcome-mode-options">
+            <button class="welcome-mode-option ${welcomeMode === 'j' ? 'selected' : ''}" data-action="welcome-mode" data-mode="j">
+              <span class="mode-letter">J</span><span><strong>教练模式</strong><span>截止日 / 月供 / 提醒</span></span>
+            </button>
+            <button class="welcome-mode-option ${welcomeMode === 'p' ? 'selected' : ''}" data-action="welcome-mode" data-mode="p">
+              <span class="mode-letter">P</span><span><strong>随心模式</strong><span>不设截止 / 想存就存</span></span>
+            </button>
+          </div>
+        </div>
         <div class="welcome-steps">
           <div class="welcome-step"><span class="num">01</span><div><strong>写下想要什么，为什么是它</strong><span>不是许愿，是立项。</span></div></div>
-          <div class="welcome-step"><span class="num">02</span><div><strong>AI CFO 算出每月要存多少</strong><span>按你的期限和储蓄力。</span></div></div>
+          <div class="welcome-step"><span class="num">02</span><div><strong>算一算，大概什么时候能到</strong><span>教练给月供；随心只给预计。</span></div></div>
           <div class="welcome-step"><span class="num">03</span><div><strong>每存一笔，它显形一点</strong><span>看得见，才更容易坚持。</span></div></div>
         </div>
         <div class="welcome-actions">
@@ -3553,10 +3880,13 @@
 
   function hideWelcome(start = false) {
     welcomeVisible = false;
+    state.user.mode = welcomeMode === 'p' ? 'p' : 'j';
+    save();
     try { localStorage.setItem('ambition-inc-welcomed-v2', '1'); } catch (err) { /* storage may be restricted */ }
     const root = $('#welcome-root');
     if (root) root.innerHTML = '';
     document.body.classList.remove('modal-open');
+    render();
     if (start) openWizard();
   }
 
@@ -3580,6 +3910,13 @@
 
     if (action === 'close-modal') { closeModal(); return; }
     if (action === 'show-welcome') { closeModal(); showWelcome(); return; }
+    if (action === 'set-mode') { setMode(actionEl.dataset.mode); return; }
+    if (action === 'toggle-mode') { setMode(isP() ? 'j' : 'p'); return; }
+    if (action === 'welcome-mode') {
+      welcomeMode = actionEl.dataset.mode === 'p' ? 'p' : 'j';
+      $$('[data-action="welcome-mode"]').forEach(btn => btn.classList.toggle('selected', btn.dataset.mode === welcomeMode));
+      return;
+    }
     if (action === 'welcome-start') { hideWelcome(true); return; }
     if (action === 'welcome-demo' || action === 'welcome-close') { hideWelcome(false); return; }
     if (action === 'open-new-goal') { openWizard(); return; }
@@ -3593,6 +3930,17 @@
     if (action === 'open-assessment') { openAssessment(); return; }
     if (action === 'open-kb') { openKB(actionEl.dataset.id); return; }
     if (action === 'open-share') { openShare(actionEl.dataset.id); return; }
+    if (action === 'toggle-pause') { togglePause(actionEl.dataset.id); return; }
+    if (action === 'open-budget') { openBudget(actionEl.dataset.id); return; }
+    if (action === 'budget-save') { saveBudget(); return; }
+    if (action === 'budget-factor') {
+      if (!budgetDraft) return;
+      const goal = goalById(budgetDraft.goalId);
+      const base = goal ? goal.amount : Number(budgetDraft.amount) || 0;
+      budgetDraft.amount = Math.max(1, Math.round(base * (Number(actionEl.dataset.factor) || 1)));
+      renderModal();
+      return;
+    }
     if (action === 'copy-share') { copyShareText(actionEl.dataset.id); return; }
     if (action === 'save-share') { saveShareCard(actionEl.dataset.id); return; }
     if (action === 'go-money') { closeModal(); location.hash = '#money'; return; }
@@ -3617,8 +3965,17 @@
     if (action === 'assessment-back') { assessmentBack(); return; }
 
     if (action === 'wizard-preset') { selectPreset(Number(actionEl.dataset.index)); return; }
-    if (action === 'wizard-custom') { wizard.custom = true; wizard.presetIndex = null; wizard.error = ''; renderModal(); return; }
+    if (action === 'wizard-custom') { wizard.custom = true; wizard.presetIndex = null; wizard.configNote = ''; wizard.error = ''; renderModal(); return; }
     if (action === 'wizard-priority') { wizard.priority = Number(actionEl.dataset.value); renderModal(); return; }
+    if (action === 'wizard-budget') {
+      const preset = wizard.presetIndex != null && !wizard.custom ? PRESETS[wizard.presetIndex] : null;
+      const ref = preset ? preset.amount : Number(wizard.amount) || 0;
+      const factor = Number(actionEl.dataset.factor) || 1;
+      wizard.amount = Math.max(1, Math.round(ref * factor));
+      wizard.error = '';
+      renderModal();
+      return;
+    }
     if (action === 'wizard-deadline') { wizard.deadlineMonths = Number(actionEl.dataset.months); wizard.deadline = addMonths(wizard.deadlineMonths); renderModal(); return; }
     if (action === 'wizard-why-chip') {
       const text = actionEl.dataset.text || '';
@@ -3689,6 +4046,10 @@
           preview.textContent = fmt(planFor(temp).monthly);
         }
       }
+      return;
+    }
+    if (el.matches('[data-budget-field]') && budgetDraft) {
+      budgetDraft[el.dataset.budgetField] = el.value;
       return;
     }
     if (el.matches('[data-tx-field]')) {

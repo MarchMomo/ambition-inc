@@ -699,6 +699,12 @@
   .budget-link .icon{width:10px;height:10px}
   .budget-card .field{margin-top:10px;margin-bottom:0}
   .config-note{font-size:8.5px;line-height:1.6;color:var(--muted);margin-top:4px}
+  .price-ref{font-size:8px;line-height:1.6;color:var(--muted);margin-top:4px}
+  .price-ref a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  .price-ref.stale{color:#8A5A00}
+  .budget-ref{font-size:8.5px;line-height:1.6;color:var(--muted);margin:0 0 9px;padding:8px 10px;border:1px dashed var(--line);border-radius:9px;background:rgba(255,255,255,.45)}
+  .budget-ref a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  .budget-ref.stale{color:#8A5A00;border-color:rgba(183,134,40,.35);background:rgba(183,134,40,.06)}
   .plan-hero{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--paper);border-radius:16px;padding:17px;position:relative;overflow:hidden}
   .plan-hero .art{width:126px;flex:none;aspect-ratio:1.15;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
   .plan-hero-copy{min-width:0}
@@ -1691,8 +1697,8 @@
   }
 
   const PHOTO_DEFAULTS = {
-    'g-mac': { photo: 'assets/products/macbook-pro-14.jpg', photoFocus: '50% 46%', photoCredit: 'Photo: Unsplash' },
-    'g-su7': { photo: 'assets/products/xiaomi-su7.jpg', photoFocus: '55% 58%', photoCredit: 'Photo: Poprace / Wikimedia Commons (CC0)' }
+    'g-mac': { photo: 'assets/products/macbook-pro-14.jpg', photoFocus: '50% 46%', photoCredit: 'Photo: Unsplash', priceRef: 15999, priceKind: '起售价', priceSource: 'https://www.apple.com.cn/shop/buy-mac/macbook-pro' },
+    'g-su7': { photo: 'assets/products/xiaomi-su7.jpg', photoFocus: '55% 58%', photoCredit: 'Photo: Poprace / Wikimedia Commons (CC0)', priceRef: 215900, priceKind: '裸车起售价', priceSource: 'https://www.xiaomiev.com/' }
   };
 
   function buildSeed() {
@@ -1717,7 +1723,8 @@
           deadline: dateFromNow(128),
           why: '我想用它接第一个独立设计项目，不再向人借电脑，也不再等灵感被卡住。',
           art: 'mac', color: '#2846FF', createdAt: dateFromNow(-82),
-          photo: 'assets/products/macbook-pro-14.jpg', photoFocus: '50% 46%', photoCredit: 'Photo: Unsplash'
+          photo: 'assets/products/macbook-pro-14.jpg', photoFocus: '50% 46%', photoCredit: 'Photo: Unsplash',
+          priceRef: 15999, priceKind: '起售价', priceSource: 'https://www.apple.com.cn/shop/buy-mac/macbook-pro', priceCheckedAt: dateFromNow(-4)
         },
         {
           id: 'g-snow', title: '北海道看雪', subtitle: '札幌 · 小樽 · 7 天',
@@ -1732,7 +1739,8 @@
           deadline: dateFromNow(760),
           why: '带爸妈自驾去一次海边。他们总说“下次”，我想把这个下次定下来。',
           art: 'car', color: '#FF5A36', createdAt: dateFromNow(-82),
-          photo: 'assets/products/xiaomi-su7.jpg', photoFocus: '55% 58%', photoCredit: 'Photo: Poprace / Wikimedia Commons (CC0)'
+          photo: 'assets/products/xiaomi-su7.jpg', photoFocus: '55% 58%', photoCredit: 'Photo: Poprace / Wikimedia Commons (CC0)',
+          priceRef: 215900, priceKind: '裸车起售价', priceSource: 'https://www.xiaomiev.com/', priceCheckedAt: dateFromNow(-6)
         }
       ],
       transactions: [
@@ -1764,6 +1772,10 @@
         if (!goal.photo) goal.photo = fallback.photo;
         if (!goal.photoFocus) goal.photoFocus = fallback.photoFocus;
         if (!goal.photoCredit) goal.photoCredit = fallback.photoCredit;
+        if (!goal.priceRef) goal.priceRef = fallback.priceRef;
+        if (!goal.priceKind) goal.priceKind = fallback.priceKind;
+        if (!goal.priceSource) goal.priceSource = fallback.priceSource;
+        if (!goal.priceCheckedAt) goal.priceCheckedAt = dateFromNow(-4);
       });
       return parsed;
     } catch (err) {
@@ -1799,6 +1811,13 @@
     const months = Math.max(1, (Date.now() - created) / (30.44 * 86400000));
     return goal.saved / months;
   }
+  function priceAgeDays(goal) {
+    if (!goal.priceCheckedAt) return null;
+    const checked = new Date(`${goal.priceCheckedAt}T12:00:00`).getTime();
+    if (Number.isNaN(checked)) return null;
+    return Math.floor((Date.now() - checked) / 86400000);
+  }
+
   function etaLabel(goal, short = false) {
     if (goal.saved >= goal.amount) return '已到手';
     if (goal.paused) return '已暂停';
@@ -2666,7 +2685,7 @@
         <div class="budget-head"><div><div class="kicker">BUDGET / 预算校准</div><strong>${esc(priceKind)}不是最终价。</strong></div><span class="badge badge-soft">可改</span></div>
         <p class="budget-note">${esc(priceNote)}</p>
         <div class="budget-amount">
-          <label>你的目标金额 <small>按你真正要买的配置填</small></label>
+          <label>你的预算上限 <small>按真正要买的配置填，建议填上限</small></label>
           <div class="amount-wrap"><span class="currency">¥</span><input class="input amount-input" type="number" min="1" inputmode="decimal" data-wizard-field="amount" value="${esc(wizard.amount)}"></div>
         </div>
         <div class="quick-budget">
@@ -2851,6 +2870,7 @@
     if (!wizard) return;
     if (!validateWizardStep()) { renderModal(); return; }
     const amount = Math.round(Number(wizard.amount));
+    const preset = wizard.presetIndex != null && !wizard.custom ? PRESETS[wizard.presetIndex] : null;
     const goal = {
       id: uid('g'),
       title: wizard.title.trim(),
@@ -2867,6 +2887,10 @@
       photo: wizard.photo || null,
       photoFocus: wizard.photoFocus || null,
       photoCredit: wizard.photoCredit || null,
+      priceRef: preset ? preset.amount : amount,
+      priceKind: preset ? preset.priceKind || '参考价' : '自定义预算',
+      priceSource: preset ? preset.priceLink || null : null,
+      priceCheckedAt: localISO(),
       createdAt: localISO()
     };
     state.goals.push(goal);
@@ -2896,10 +2920,11 @@
       <h2>${esc(goal.title)}，多少钱？</h2>
       <p class="modal-sub">电子产品配置不同，价格会差很多；车还要算落地。按你现在查到的实际价格改，已存的钱不会变。</p>
     </div>
+    ${goal.priceRef ? `<div class="budget-ref ${priceAgeDays(goal) > 30 ? 'stale' : ''}">参考价 ${fmt(goal.priceRef)} ${esc(goal.priceKind || '参考价')} · 上次校准 ${goal.priceCheckedAt ? formatDate(goal.priceCheckedAt) : '未记录'}${priceAgeDays(goal) > 30 ? ' · 价格可能变了，建议重新查一下' : ''}${goal.priceSource ? ` · <a href="${esc(goal.priceSource)}" target="_blank" rel="noopener">官网 ↗</a>` : ''}</div>` : ''}
     <div class="budget-card" style="margin-top:0">
       <div class="budget-head"><div><div class="kicker">TARGET / 目标金额</div><strong>不是写死的，按你的配置来。</strong></div></div>
       <div class="budget-amount">
-        <label>目标金额 <small>含你选定的配置 / 落地费用</small></label>
+        <label>预算上限 <small>含你选定的配置 / 落地费用</small></label>
         <div class="amount-wrap"><span class="currency">¥</span><input class="input amount-input" type="number" min="1" inputmode="decimal" data-budget-field="amount" data-autofocus value="${esc(budgetDraft.amount)}"></div>
       </div>
       <div class="quick-budget">
@@ -2924,6 +2949,7 @@
     if (!amount || amount <= 0) { toast('填一个大于 0 的目标金额。', 'error'); return; }
     goal.amount = amount;
     goal.configNote = budgetDraft.configNote ? budgetDraft.configNote.trim() : '';
+    goal.priceCheckedAt = localISO();
     save();
     closeModal();
     render();
@@ -3030,6 +3056,8 @@
     const done = g.saved >= g.amount;
     const pMode = isP();
     const paused = !!g.paused;
+    const priceAge = priceAgeDays(g);
+    const priceStale = priceAge !== null && priceAge > 30;
     const txs = state.transactions.filter(t => t.goalId === g.id).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 5);
     const status = paused ? '已暂停' : done ? '已兑现' : pMode ? '随心' : '进行中';
     const planCopy = done
@@ -3048,6 +3076,7 @@
       <h2>${esc(g.title)}</h2>
       <p class="modal-sub">${g.configNote ? '' : `${esc(g.subtitle || '')} · `}${esc(g.category)} · 立项于 ${formatDate(g.createdAt || localISO())}</p>
       ${g.configNote ? `<p class="config-note">预算备注：${esc(g.configNote)}</p>` : ''}
+      ${g.priceRef ? `<p class="price-ref ${priceStale ? 'stale' : ''}">预算参考：${fmt(g.priceRef)} ${esc(g.priceKind || '参考价')}${g.priceCheckedAt ? ` · 查于 ${formatDate(g.priceCheckedAt)}` : ''}${priceStale ? ' · 价格可能变了，建议重新校准' : ''}${g.priceSource ? ` · <a href="${esc(g.priceSource)}" target="_blank" rel="noopener">官网 ↗</a>` : ''}</p>` : ''}
     </div>
     <div class="detail-top">
       <div class="detail-art">${artBlock(g)}</div>
